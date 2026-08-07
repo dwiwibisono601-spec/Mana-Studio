@@ -118,7 +118,7 @@ export default function Hero() {
           <div className="mt-12 flex flex-col md:flex-row justify-center gap-5">
 
             <Link
-              href="https://wa.me/6281234567890"
+              href="https://wa.me/6285814309475"
               target="_blank"
               className="
                 rounded-2xl

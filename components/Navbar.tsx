@@ -22,19 +22,19 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+      className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? "bg-black/95 backdrop-blur-xl shadow-lg"
+          ? "bg-black/95 shadow-lg backdrop-blur-xl"
           : "bg-black/70 backdrop-blur-md"
       }`}
     >
       {/* ================= NAVBAR UTAMA ================= */}
-      <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex min-h-[68px] w-full max-w-7xl items-center justify-between px-3 sm:min-h-[76px] sm:px-5 md:min-h-[88px] md:px-6 lg:px-8">
 
         {/* ================= LOGO ================= */}
         <Link
           href="/"
-          className="flex min-w-0 items-center gap-3"
+          className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3"
           onClick={() => setMenuOpen(false)}
         >
           <Image
@@ -44,17 +44,19 @@ export default function Navbar() {
             height={80}
             priority
             className="
-              h-14
-              w-14
+              h-10
+              w-10
               shrink-0
               rounded-full
               border
               border-white/20
               object-cover
-              sm:h-16
-              sm:w-16
-              md:h-20
-              md:w-20
+              sm:h-14
+              sm:w-14
+              md:h-16
+              md:w-16
+              lg:h-20
+              lg:w-20
             "
           />
 
@@ -62,10 +64,11 @@ export default function Navbar() {
             <h1
               className="
                 whitespace-nowrap
-                text-lg
+                text-base
                 font-bold
+                leading-tight
                 text-white
-                sm:text-xl
+                sm:text-lg
                 md:text-2xl
               "
             >
@@ -74,13 +77,14 @@ export default function Navbar() {
 
             <p
               className="
-                mt-1
+                mt-0.5
                 whitespace-nowrap
-                text-[8px]
-                tracking-[3px]
+                text-[6px]
+                tracking-[1.5px]
                 text-gray-400
+                sm:mt-1
                 sm:text-[9px]
-                sm:tracking-[4px]
+                sm:tracking-[3px]
                 md:text-xs
                 md:tracking-[5px]
               "
@@ -92,7 +96,6 @@ export default function Navbar() {
 
         {/* ================= DESKTOP MENU ================= */}
         <ul className="hidden items-center gap-7 text-white md:flex lg:gap-8">
-
           <li>
             <a
               href="#"
@@ -137,7 +140,6 @@ export default function Navbar() {
               Kontak
             </a>
           </li>
-
         </ul>
 
         {/* ================= BOOKING DESKTOP ================= */}
@@ -166,22 +168,24 @@ export default function Navbar() {
         {/* ================= MOBILE HAMBURGER ================= */}
         <button
           type="button"
-          aria-label="Buka menu"
+          aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
           className="
+            ml-2
             flex
-            h-11
-            w-11
+            h-10
+            w-10
             shrink-0
             items-center
             justify-center
             rounded-lg
-            text-3xl
+            text-2xl
             leading-none
             text-white
             transition
             hover:bg-white/10
+            active:bg-white/20
             md:hidden
           "
         >
@@ -193,6 +197,8 @@ export default function Navbar() {
       {menuOpen && (
         <div
           className="
+            max-h-[calc(100vh-68px)]
+            overflow-y-auto
             border-t
             border-white/10
             bg-black/95
@@ -200,7 +206,7 @@ export default function Navbar() {
             md:hidden
           "
         >
-          <div className="px-4 py-3">
+          <div className="space-y-1 px-3 py-3 sm:px-4">
 
             <a
               href="#"
@@ -210,6 +216,7 @@ export default function Navbar() {
                 rounded-lg
                 px-4
                 py-3
+                text-base
                 text-white
                 transition
                 hover:bg-white/10
@@ -227,6 +234,7 @@ export default function Navbar() {
                 rounded-lg
                 px-4
                 py-3
+                text-base
                 text-white
                 transition
                 hover:bg-white/10
@@ -244,6 +252,7 @@ export default function Navbar() {
                 rounded-lg
                 px-4
                 py-3
+                text-base
                 text-white
                 transition
                 hover:bg-white/10
@@ -261,6 +270,7 @@ export default function Navbar() {
                 rounded-lg
                 px-4
                 py-3
+                text-base
                 text-white
                 transition
                 hover:bg-white/10
@@ -278,6 +288,7 @@ export default function Navbar() {
                 rounded-lg
                 px-4
                 py-3
+                text-base
                 text-white
                 transition
                 hover:bg-white/10
@@ -287,7 +298,6 @@ export default function Navbar() {
               Kontak
             </a>
 
-            {/* Booking */}
             <Link
               href="/booking"
               onClick={() => setMenuOpen(false)}
@@ -297,12 +307,14 @@ export default function Navbar() {
                 rounded-xl
                 bg-yellow-400
                 px-4
-                py-3
+                py-3.5
                 text-center
+                text-base
                 font-bold
                 text-black
                 transition
                 hover:bg-yellow-300
+                active:bg-yellow-500
               "
             >
               Booking Sekarang
@@ -314,3 +326,4 @@ export default function Navbar() {
     </nav>
   );
 }
+
